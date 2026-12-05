@@ -1,0 +1,10 @@
+[mcp_servers.laravel-boost]
+command = "php"
+args = ["artisan", "boost:mcp"]
+
+[mcp_servers.herd]
+command = "php"
+args = ["/Applications/Herd.app/Contents/Resources/herd-mcp.phar"]
+
+[mcp_servers.herd.env]
+SITE_PATH = "/Users/irsyad/Code/better-laravel"

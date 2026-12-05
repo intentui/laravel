@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "skills": {
+        "intentui": {
+            "source": "intentui/skills",
+            "sourceType": "github",
+            "skillPath": "intentui/SKILL.md",
+            "computedHash": "6c39bc40759cb59e2280d936fb09761db676b8a2df6f25819f02a3bd1ec5b5f4"
+        },
+        "intentui-design": {
+            "source": "irsyadadl/intentui",
+            "sourceType": "github",
+            "skillPath": "skills/intentui-design/SKILL.md",
+            "computedHash": "eb23114ae7d6bf9ab4d259c4b5f4cb7702d54fb4778223a78e9dfc300a52f29e"
+        },
+        "intentui-migrate": {
+            "source": "irsyadadl/intentui",
+            "sourceType": "github",
+            "skillPath": "skills/intentui-migrate/SKILL.md",
+            "computedHash": "4f233a55a2ee32015b2a15454d42771014de7ddb974875878323f84374bcd760"
+        },
+        "react-aria": {
+            "source": "react-aria.adobe.com",
+            "sourceType": "well-known",
+            "computedHash": "bb2a848e42ac9637d7601c61ec51c75b58ca963201ae7b2c65eae68e40644f23"
+        }
+    }
+}

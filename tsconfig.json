@@ -1,0 +1,34 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+
+        "allowJs": true,
+        "noEmit": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "noImplicitAny": true,
+
+        "skipDefaultLibCheck": true,
+        "skipLibCheck": true,
+        "types": ["vite/client", "node", "@vgpu/wgsl/wgsl-types"],
+        "paths": {
+            "@/*": ["./resources/js/*"],
+            "@/routes": ["./resources/js/routes/index.ts"],
+            "@/routes/*": [
+                "./resources/js/routes/*",
+                "./resources/js/routes/*/index.ts"
+            ]
+        },
+        "jsx": "react-jsx"
+    },
+    "include": [
+        "resources/js/**/*.ts",
+        "resources/js/**/*.d.ts",
+        "resources/js/**/*.tsx"
+    ]
+}
