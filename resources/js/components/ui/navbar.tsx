@@ -1,7 +1,7 @@
 import { Bars2Icon } from "@heroicons/react/20/solid"
 import { LayoutGroup, motion } from "motion/react"
 import { createContext, use, useCallback, useId, useMemo, useState } from "react"
-import { twJoin, twMerge } from "tailwind-merge"
+import { twJoin, cn } from "cn"
 import { Link, type LinkProps } from "@/components/ui/link"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cx } from "@/lib/primitive"
@@ -9,26 +9,31 @@ import { Button, type ButtonProps } from "./button"
 import { Separator } from "./separator"
 import { Sheet, SheetBody, SheetTrigger } from "./sheet"
 
-interface NavbarContextProps {
+export interface NavbarContextProps {
   open: boolean
   setOpen: (open: boolean) => void
   isMobile: boolean
   toggleNavbar: () => void
 }
+
 const NavbarContext = createContext<NavbarContextProps | null>(null)
-const useNavbar = () => {
+
+export function useNavbar() {
   const context = use(NavbarContext)
   if (!context) {
     throw new Error("useNavbar must be used within a NavbarProvider.")
   }
+
   return context
 }
-interface NavbarProviderProps extends React.ComponentProps<"div"> {
+
+export interface NavbarProviderProps extends React.ComponentProps<"div"> {
   defaultOpen?: boolean
   isOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
-function NavbarProvider({
+
+export function NavbarProvider({
   isOpen: openProp,
   onOpenChange: setOpenProp,
   defaultOpen = false,
@@ -37,19 +42,24 @@ function NavbarProvider({
 }: NavbarProviderProps) {
   const [openInternal, setOpenInternal] = useState(defaultOpen)
   const open = openProp ?? openInternal
+
   const setOpen = useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
       if (setOpenProp) {
         return setOpenProp?.(typeof value === "function" ? value(open) : value)
       }
+
       setOpenInternal(value)
     },
-    [setOpenProp, open],
+    [setOpenProp, open]
   )
+
   const toggleNavbar = useCallback(() => {
     setOpen((open) => !open)
   }, [setOpen])
+
   const isMobile = useIsMobile()
+
   const contextValue = useMemo<NavbarContextProps>(
     () => ({
       open,
@@ -57,41 +67,48 @@ function NavbarProvider({
       isMobile: isMobile ?? false,
       toggleNavbar,
     }),
-    [open, setOpen, isMobile, toggleNavbar],
+    [open, setOpen, isMobile, toggleNavbar]
   )
+
   if (isMobile === undefined) {
     return null
   }
+
   return (
     <NavbarContext value={contextValue}>
       <div
-        className={twMerge(
+        className={cn(
           "peer/navbar group/navbar relative isolate z-10 flex w-full flex-col",
           "has-data-navbar-inset:min-h-svh has-data-navbar-inset:bg-navbar dark:has-data-navbar-inset:bg-background",
-          className,
+          className
         )}
         {...props}
       />
     </NavbarContext>
   )
 }
-type Intent = "default" | "float" | "inset"
-type Placement = "top" | "bottom"
-type Side = "left" | "right"
-interface StickyWithPlacement extends React.ComponentProps<"div"> {
+
+export type Intent = "default" | "float" | "inset"
+export type Placement = "top" | "bottom"
+export type Side = "left" | "right"
+
+export interface StickyWithPlacement extends React.ComponentProps<"div"> {
   isSticky: true
   placement?: Placement
   side?: Side
   intent?: Intent
 }
-interface NonStickyWithoutPlacement extends React.ComponentProps<"div"> {
+
+export interface NonStickyWithoutPlacement extends React.ComponentProps<"div"> {
   isSticky?: false
   placement?: never
   side?: Side
   intent?: Intent
 }
-type NavbarProps = StickyWithPlacement | NonStickyWithoutPlacement
-function Navbar({
+
+export type NavbarProps = StickyWithPlacement | NonStickyWithoutPlacement
+
+export function Navbar({
   children,
   isSticky,
   placement = "top",
@@ -112,10 +129,8 @@ function Navbar({
           data-navbar-sticky={isSticky}
           data-placement={placement ?? undefined}
         />
-        <SheetTrigger isOpen={open} onOpenChange={setOpen}>
+        <SheetTrigger isOpen={open} onOpenChange={setOpen} {...props}>
           <Sheet
-            isFloat
-            closeButton={false}
             position={side}
             aria-label="Mobile Navbar"
             className="entering:blur-in exiting:blur-out [&>button]:hidden"
@@ -128,13 +143,14 @@ function Navbar({
       </>
     )
   }
+
   return (
     <div
       data-navbar={intent}
       ref={ref}
       data-placement={placement ?? undefined}
       data-navbar-sticky={isSticky}
-      className={twMerge([
+      className={cn([
         "group/navbar-intent relative isolate",
         isSticky && "sticky top-0 z-40",
         placement === "top" && intent === "float" && "md:pt-8",
@@ -144,13 +160,13 @@ function Navbar({
       {...props}
     >
       <div
-        className={twMerge(
+        className={cn(
           "relative isolate hidden py-(--navbar-gutter) [--navbar-gutter:--spacing(2.5)] md:block",
           intent === "float" &&
             "rounded-xl bg-background py-0 *:data-[navbar=content]:max-w-7xl *:data-[navbar=content]:rounded-xl *:data-[navbar=content]:border *:data-[navbar=content]:bg-navbar *:data-[navbar=content]:px-4 *:data-[navbar=content]:py-(--navbar-gutter) *:data-[navbar=content]:shadow-xs",
           ["default", "inset"].includes(intent) && "px-4",
           intent === "default" && "border-b bg-navbar",
-          className,
+          className
         )}
       >
         <div
@@ -163,15 +179,16 @@ function Navbar({
     </div>
   )
 }
-function NavbarSection({ className, ...props }: React.ComponentProps<"div">) {
+
+export function NavbarSection({ className, ...props }: React.ComponentProps<"div">) {
   const id = useId()
   return (
     <LayoutGroup id={id}>
       <div
         data-slot="navbar-section"
-        className={twMerge(
+        className={cn(
           "col-span-full grid grid-cols-[auto_1fr] flex-col gap-3 gap-y-0.5 md:flex md:flex-none md:grid-cols-none md:flex-row md:items-center md:gap-2.5",
-          className,
+          className
         )}
         {...props}
       >
@@ -180,10 +197,12 @@ function NavbarSection({ className, ...props }: React.ComponentProps<"div">) {
     </LayoutGroup>
   )
 }
-interface NavbarItemProps extends LinkProps {
+
+export interface NavbarItemProps extends LinkProps {
   isCurrent?: boolean
 }
-function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
+
+export function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
   return (
     <Link
       data-slot="navbar-item"
@@ -194,7 +213,7 @@ function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
           "group/sidebar-item pressed:bg-secondary pressed:text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground",
           "aria-[current=page]:text-foreground aria-[current=page]*:[svg]:text-foreground",
           "col-span-full grid grid-cols-[auto_1fr_1.5rem_0.5rem_auto] supports-[grid-template-columns:subgrid]:grid-cols-subgrid md:supports-[grid-template-columns:subgrid]:grid-cols-none",
-          "relative min-w-0 items-center gap-x-3 rounded-lg p-2 text-start font-medium text-base/6 md:gap-x-(--navbar-gutter) md:px-(--navbar-gutter) md:py-[calc(var(--navbar-gutter)-(--spacing(0.5)))] md:text-sm/5",
+          "relative min-w-0 items-center gap-x-3 rounded-lg p-2 text-start font-medium text-base/6 md:gap-x-(--navbar-gutter) md:px-(--navbar-gutter) md:py-[calc(var(--navbar-gutter)---spacing(0.5))] md:text-sm/5",
           "*:[svg]:size-5 *:[svg]:shrink-0 *:[svg]:text-muted-foreground md:*:[svg]:size-4",
           "*:data-[slot=loader]:size-5 *:data-[slot=loader]:shrink-0 md:*:data-[slot=loader]:size-4",
           "*:not-nth-2:last:[svg]:row-start-1 *:not-nth-2:last:[svg]:ms-auto *:not-nth-2:last:[svg]:size-5 md:*:not-nth-2:last:[svg]:size-4",
@@ -203,7 +222,7 @@ function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
           "outline-hidden focus-visible:inset-ring focus-visible:inset-ring-ring focus-visible:ring-2 focus-visible:ring-ring/20",
           "text-start disabled:cursor-default disabled:opacity-50",
         ],
-        className,
+        className
       )}
       {...props}
     >
@@ -218,8 +237,8 @@ function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
               transition={{ type: "spring", stiffness: 500, damping: 40 }}
               className={twJoin(
                 "absolute rounded-full bg-foreground [--gutter:--spacing(0.5)]",
-                "-inset-s-4 inset-y-[calc(var(--navbar-gutter)-(--spacing(0.5)))] w-(--gutter) md:inset-y-auto md:w-auto",
-                "md:inset-x-2 md:-bottom-[calc(var(--navbar-gutter)+1px)] md:h-(--gutter)",
+                "inset-y-[calc(var(--navbar-gutter)---spacing(0.5))] -start-4 w-(--gutter) md:inset-y-auto md:w-auto",
+                "md:inset-x-2 md:-bottom-[calc(var(--navbar-gutter)+1px)] md:h-(--gutter)"
               )}
             />
           )}
@@ -228,43 +247,48 @@ function NavbarItem({ className, isCurrent, ...props }: NavbarItemProps) {
     </Link>
   )
 }
-function NavbarSpacer({ className, ref, ...props }: React.ComponentProps<"div">) {
-  return <div ref={ref} className={twMerge("-ms-4 flex-1", className)} {...props} />
+
+export function NavbarSpacer({ className, ref, ...props }: React.ComponentProps<"div">) {
+  return <div ref={ref} className={cn("-ms-4 flex-1", className)} {...props} />
 }
-function NavbarStart({ className, ref, ...props }: React.ComponentProps<"div">) {
-  return <div ref={ref} className={twMerge("relative p-2 py-4 md:p-0.5", className)} {...props} />
+
+export function NavbarStart({ className, ref, ...props }: React.ComponentProps<"div">) {
+  return <div ref={ref} className={cn("relative p-2 py-4 md:p-0.5", className)} {...props} />
 }
-function NavbarGap({ className, ref, ...props }: React.ComponentProps<"div">) {
-  return <div ref={ref} className={twMerge("mx-2", className)} {...props} />
+
+export function NavbarGap({ className, ref, ...props }: React.ComponentProps<"div">) {
+  return <div ref={ref} className={cn("mx-2", className)} {...props} />
 }
-function NavbarSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
-  return <Separator orientation="vertical" className={twMerge("h-5", className)} {...props} />
+
+export function NavbarSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
+  return <Separator orientation="vertical" className={cn("h-5", className)} {...props} />
 }
-function NavbarMobile({ className, ref, ...props }: React.ComponentProps<"div">) {
+
+export function NavbarMobile({ className, ref, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={ref}
       data-slot="navbar-mobile"
-      className={twMerge(
+      className={cn(
         "group/navbar-mobile flex items-center gap-x-3 px-4 py-2.5 md:hidden",
         "group-has-data-navbar-sticky/navbar:sticky group-has-data-navbar-sticky/navbar:bg-navbar",
+        // top
         "group-has-data-navbar-sticky/navbar:group-has-placement-top/navbar:top-0 group-has-data-navbar-sticky/navbar:group-has-placement-top/navbar:border-b",
+        // bottom
         "group-has-data-navbar-sticky/navbar:group-has-placement-bottom/navbar:bottom-0 group-has-data-navbar-sticky/navbar:group-has-placement-bottom/navbar:border-t",
-        className,
+        className
       )}
       {...props}
     />
   )
 }
-function NavbarInset({ className, ref, children, ...props }: React.ComponentProps<"div">) {
+
+export function NavbarInset({ className, ref, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={ref}
       data-navbar-inset={true}
-      className={twMerge(
-        "flex flex-1 flex-col bg-navbar pb-2 md:px-2 dark:bg-background",
-        className,
-      )}
+      className={cn("flex flex-1 flex-col bg-navbar pb-2 md:px-2 dark:bg-background", className)}
       {...props}
     >
       <div className="grow bg-background p-6 md:rounded-lg md:p-16 md:shadow-xs md:ring-1 md:ring-foreground/15 md:dark:bg-navbar md:dark:ring-border md:dark:group-has-data-navbar-inset/navbar:bg-muted">
@@ -273,10 +297,12 @@ function NavbarInset({ className, ref, children, ...props }: React.ComponentProp
     </div>
   )
 }
-interface NavbarTriggerProps extends ButtonProps {
+
+export interface NavbarTriggerProps extends ButtonProps {
   ref?: React.RefObject<HTMLButtonElement>
 }
-function NavbarTrigger({ className, onPress, ref, ...props }: NavbarTriggerProps) {
+
+export function NavbarTrigger({ className, onPress, ref, ...props }: NavbarTriggerProps) {
   const { toggleNavbar } = useNavbar()
   return (
     <Button
@@ -297,7 +323,8 @@ function NavbarTrigger({ className, onPress, ref, ...props }: NavbarTriggerProps
     </Button>
   )
 }
-function NavbarLabel({ className, ...props }: React.ComponentProps<"span">) {
+
+export function NavbarLabel({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="navbar-label"
@@ -305,21 +332,4 @@ function NavbarLabel({ className, ...props }: React.ComponentProps<"span">) {
       {...props}
     />
   )
-}
-
-export type { NavbarItemProps, NavbarProps, NavbarProviderProps, NavbarTriggerProps }
-export {
-  Navbar,
-  NavbarGap,
-  NavbarInset,
-  NavbarItem,
-  NavbarLabel,
-  NavbarMobile,
-  NavbarProvider,
-  NavbarSection,
-  NavbarSeparator,
-  NavbarSpacer,
-  NavbarStart,
-  NavbarTrigger,
-  useNavbar,
 }

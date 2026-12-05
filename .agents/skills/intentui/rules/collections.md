@@ -15,57 +15,65 @@ Collection selection normally uses `selectionMode`, `selectedKeys`/`defaultSelec
 
 ```tsx
 import {
-  Table,
-  TableHeader,
-  TableColumn,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@/components/ui/table"
-import { ListBox, ListBoxItem } from "@/components/ui/list-box"
-import { GridList, GridListItem } from "@/components/ui/grid-list"
-import { Tree, TreeItem, TreeContent } from "@/components/ui/tree"
-import { TagGroup, TagList, Tag } from "@/components/ui/tag-group"
-import { Label } from "@/components/ui/field"
+    Table,
+    TableHeader,
+    TableColumn,
+    TableBody,
+    TableRow,
+    TableCell,
+} from '@/components/ui/table';
+import { ListBox, ListBoxItem } from '@/components/ui/list-box';
+import { GridList, GridListItem } from '@/components/ui/grid-list';
+import { Tree, TreeItem, TreeContent } from '@/components/ui/tree';
+import { TagGroup, TagList, Tag } from '@/components/ui/tag-group';
+import { Label } from '@/components/ui/field';
 
-const projects = [{ id: "alpha", name: "Alpha" }]
+const projects = [{ id: 'alpha', name: 'Alpha' }];
 
 export function ProjectCollections() {
-  return (
-    <>
-      <Table aria-label="Projects" selectionMode="multiple">
-        <TableHeader>
-          <TableColumn isRowHeader>Name</TableColumn>
-        </TableHeader>
-        <TableBody items={projects}>
-          {(project) => (
-            <TableRow id={project.id}>
-              <TableCell>{project.name}</TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      <ListBox aria-label="Choose project" items={projects} selectionMode="single">
-        {(project) => <ListBoxItem id={project.id}>{project.name}</ListBoxItem>}
-      </ListBox>
-      <GridList aria-label="Project files" items={projects}>
-        {(project) => (
-          <GridListItem id={project.id} textValue={project.name}>
-            {project.name}
-          </GridListItem>
-        )}
-      </GridList>
-      <Tree aria-label="Folders">
-        <TreeItem id="projects" textValue="Projects">
-          <TreeContent>Projects</TreeContent>
-        </TreeItem>
-      </Tree>
-      <TagGroup>
-        <Label>Projects</Label>
-        <TagList items={projects}>{(project) => <Tag id={project.id}>{project.name}</Tag>}</TagList>
-      </TagGroup>
-    </>
-  )
+    return (
+        <>
+            <Table aria-label="Projects" selectionMode="multiple">
+                <TableHeader>
+                    <TableColumn isRowHeader>Name</TableColumn>
+                </TableHeader>
+                <TableBody items={projects}>
+                    {(project) => (
+                        <TableRow id={project.id}>
+                            <TableCell>{project.name}</TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+            <ListBox
+                aria-label="Choose project"
+                items={projects}
+                selectionMode="single"
+            >
+                {(project) => (
+                    <ListBoxItem id={project.id}>{project.name}</ListBoxItem>
+                )}
+            </ListBox>
+            <GridList aria-label="Project files" items={projects}>
+                {(project) => (
+                    <GridListItem id={project.id} textValue={project.name}>
+                        {project.name}
+                    </GridListItem>
+                )}
+            </GridList>
+            <Tree aria-label="Folders">
+                <TreeItem id="projects" textValue="Projects">
+                    <TreeContent>Projects</TreeContent>
+                </TreeItem>
+            </Tree>
+            <TagGroup>
+                <Label>Projects</Label>
+                <TagList items={projects}>
+                    {(project) => <Tag id={project.id}>{project.name}</Tag>}
+                </TagList>
+            </TagGroup>
+        </>
+    );
 }
 ```
 

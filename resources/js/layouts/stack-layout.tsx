@@ -1,7 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { AppNavbar } from '@/components/app-navbar';
-import { Impersonating } from '@/components/impersonating';
 import { NavbarInset, NavbarProvider } from '@/components/ui/navbar';
 import { BaseLayout } from '@/layouts/base-layout';
 
@@ -25,7 +24,6 @@ export default function StackLayout({ children }: Props) {
                     </div>
                 </NavbarInset>
             </NavbarProvider>
-            <Impersonating />
         </BaseLayout>
     );
 }

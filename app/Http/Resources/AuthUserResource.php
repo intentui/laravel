@@ -12,7 +12,6 @@ class AuthUserResource extends UserResource
             'name' => $this->name,
             'gravatar' => $this->gravatar,
             'email' => $this->email,
-            'is_admin' => $this->isAdmin,
         ];
     }
 }

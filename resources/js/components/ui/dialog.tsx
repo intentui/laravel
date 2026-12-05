@@ -55,14 +55,14 @@ export function Dialog({
         "bg-background/15 backdrop-blur-[1px] motion-reduce:backdrop-blur-none",
         "entering:fade-in entering:animate-in entering:duration-300 entering:ease-out",
         "exiting:fade-out exiting:animate-out exiting:fill-mode-forwards exiting:ease-in",
-        overlay?.className,
+        overlay?.className
       )}
       {...props}
     >
       <div
         className={cn(
           "sticky top-0 flex h-(--visual-viewport-height,100dvh) w-(--visual-viewport-width,100vw) flex-col items-center justify-end sm:grid sm:grid-rows-[1fr_auto_3fr] sm:justify-normal sm:justify-items-center",
-          size === "fullscreen" ? "md:p-3" : "md:p-4",
+          size === "fullscreen" ? "md:p-3" : "md:p-4"
         )}
       >
         <Modal
@@ -78,7 +78,7 @@ export function Dialog({
             sizes[size],
             "entering:slide-in-from-bottom sm:entering:zoom-in-95 sm:entering:slide-in-from-bottom-0 entering:animate-in entering:duration-300 entering:ease-out",
             "exiting:slide-out-to-bottom sm:exiting:zoom-out-95 sm:exiting:slide-out-to-bottom-0 exiting:animate-out exiting:fill-mode-forwards exiting:ease-in",
-            className,
+            className
           )}
         >
           <PrimitiveDialog
@@ -88,7 +88,7 @@ export function Dialog({
             role={role}
             className={cn(
               "peer/dialog group/dialog relative flex max-h-[calc(var(--visual-viewport-height)-var(--visual-viewport-vertical-padding))] flex-col overflow-hidden outline-hidden [--gutter:--spacing(6)] sm:[--gutter:--spacing(8)]",
-              className,
+              className
             )}
           >
             {(values) => (
@@ -115,7 +115,7 @@ export function DialogHeader({ className, ...props }: DialogHeaderProps) {
       data-slot="dialog-header"
       className={cn(
         "relative space-y-1 p-(--gutter) pb-[calc(var(--gutter)---spacing(3))]",
-        className,
+        className
       )}
     >
       {props.title && <DialogTitle>{props.title}</DialogTitle>}
@@ -135,7 +135,7 @@ export function DialogTitle({ className, ...props }: HeadingProps) {
       slot="title"
       className={cn(
         "text-balance font-semibold text-foreground text-lg/6 sm:text-base/6",
-        className,
+        className
       )}
       {...props}
     />
@@ -148,7 +148,7 @@ export function DialogDescription({ className, ...props }: React.ComponentProps<
       data-slot="description"
       className={cn(
         "text-pretty text-base/6 text-muted-foreground group-disabled:opacity-50 sm:text-sm/6",
-        className,
+        className
       )}
       {...props}
     />
@@ -162,7 +162,7 @@ export function DialogBody({ className, ...props }: React.ComponentProps<"div">)
       className={cn(
         "isolate flex min-h-0 flex-1 flex-col overflow-auto px-(--gutter) py-1",
         "**:data-[slot=dialog-footer]:px-0 **:data-[slot=dialog-footer]:pt-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -176,7 +176,7 @@ export function DialogFooter({ className, ...props }: DialogFooterProps) {
       data-slot="dialog-footer"
       className={cn(
         "isolate mt-auto flex flex-col-reverse justify-end gap-3 p-(--gutter) pt-[calc(var(--gutter)---spacing(2))] group-not-has-data-[slot=dialog-body]/dialog:pt-0 group-not-has-data-[slot=dialog-body]/popover:pt-0 sm:flex-row",
-        className,
+        className
       )}
       {...props}
     />
@@ -199,7 +199,7 @@ export function DialogCloseIcon({ className, ...props }: CloseButtonIndicatorPro
       slot="close"
       className={cx(
         "close absolute isolate end-1 top-1 z-50 grid size-8 place-content-center rounded-xl hover:bg-secondary focus:bg-secondary focus:outline-hidden focus-visible:ring-1 focus-visible:ring-primary sm:end-2 sm:top-2 sm:size-7 sm:rounded-md",
-        className,
+        className
       )}
     >
       <XMarkIcon className="size-4" />

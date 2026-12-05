@@ -17,69 +17,85 @@ Verify local component exports and the installed React Aria types before generat
 Prefer NumberField and DatePicker for their formatting, keyboard, and date behavior. Do not assume raw `Input type="number"` or `type="date"` provides those semantics. Keep server validation and form-library adapters in the project's existing model.
 
 ```tsx
-import { Button } from "@/components/ui/button"
-import { Fieldset, Legend, Label, Description, FieldError } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { TextField } from "@/components/ui/text-field"
-import { NumberField, NumberInput } from "@/components/ui/number-field"
-import { CheckboxField, Checkbox } from "@/components/ui/checkbox"
-import { RadioGroup, RadioField, Radio } from "@/components/ui/radio"
-import { SwitchField, Switch } from "@/components/ui/switch"
-import { Select, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select"
-import { ComboBox, ComboBoxInput, ComboBoxContent, ComboBoxItem } from "@/components/ui/combo-box"
-import { DatePicker, DatePickerTrigger } from "@/components/ui/date-picker"
+import { Button } from '@/components/ui/button';
+import {
+    Fieldset,
+    Legend,
+    Label,
+    Description,
+    FieldError,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { TextField } from '@/components/ui/text-field';
+import { NumberField, NumberInput } from '@/components/ui/number-field';
+import { CheckboxField, Checkbox } from '@/components/ui/checkbox';
+import { RadioGroup, RadioField, Radio } from '@/components/ui/radio';
+import { SwitchField, Switch } from '@/components/ui/switch';
+import {
+    Select,
+    SelectTrigger,
+    SelectContent,
+    SelectItem,
+} from '@/components/ui/select';
+import {
+    ComboBox,
+    ComboBoxInput,
+    ComboBoxContent,
+    ComboBoxItem,
+} from '@/components/ui/combo-box';
+import { DatePicker, DatePickerTrigger } from '@/components/ui/date-picker';
 
 export function SettingsForm() {
-  return (
-    <form>
-      <Fieldset>
-        <Legend>Profile</Legend>
-        <TextField name="email" type="email" isRequired>
-          <Label>Email</Label>
-          <Input />
-          <Description>Used for account notifications.</Description>
-          <FieldError />
-        </TextField>
-        <NumberField name="seats" minValue={1}>
-          <Label>Seats</Label>
-          <NumberInput />
-          <FieldError />
-        </NumberField>
-        <CheckboxField name="updates">
-          <Checkbox>Send updates</Checkbox>
-        </CheckboxField>
-        <RadioGroup name="plan" defaultValue="basic">
-          <Label>Plan</Label>
-          <RadioField value="basic">
-            <Radio>Basic</Radio>
-          </RadioField>
-          <RadioField value="team">
-            <Radio>Team</Radio>
-          </RadioField>
-        </RadioGroup>
-        <SwitchField name="alerts">
-          <Switch>Enable alerts</Switch>
-        </SwitchField>
-        <Select name="region" aria-label="Region">
-          <SelectTrigger />
-          <SelectContent>
-            <SelectItem id="asia">Asia</SelectItem>
-          </SelectContent>
-        </Select>
-        <ComboBox name="owner" aria-label="Owner">
-          <ComboBoxInput />
-          <ComboBoxContent>
-            <ComboBoxItem id="sam">Sam</ComboBoxItem>
-          </ComboBoxContent>
-        </ComboBox>
-        <DatePicker name="start">
-          <Label>Start date</Label>
-          <DatePickerTrigger />
-        </DatePicker>
-      </Fieldset>
-      <Button type="submit">Save</Button>
-    </form>
-  )
+    return (
+        <form>
+            <Fieldset>
+                <Legend>Profile</Legend>
+                <TextField name="email" type="email" isRequired>
+                    <Label>Email</Label>
+                    <Input />
+                    <Description>Used for account notifications.</Description>
+                    <FieldError />
+                </TextField>
+                <NumberField name="seats" minValue={1}>
+                    <Label>Seats</Label>
+                    <NumberInput />
+                    <FieldError />
+                </NumberField>
+                <CheckboxField name="updates">
+                    <Checkbox>Send updates</Checkbox>
+                </CheckboxField>
+                <RadioGroup name="plan" defaultValue="basic">
+                    <Label>Plan</Label>
+                    <RadioField value="basic">
+                        <Radio>Basic</Radio>
+                    </RadioField>
+                    <RadioField value="team">
+                        <Radio>Team</Radio>
+                    </RadioField>
+                </RadioGroup>
+                <SwitchField name="alerts">
+                    <Switch>Enable alerts</Switch>
+                </SwitchField>
+                <Select name="region" aria-label="Region">
+                    <SelectTrigger />
+                    <SelectContent>
+                        <SelectItem id="asia">Asia</SelectItem>
+                    </SelectContent>
+                </Select>
+                <ComboBox name="owner" aria-label="Owner">
+                    <ComboBoxInput />
+                    <ComboBoxContent>
+                        <ComboBoxItem id="sam">Sam</ComboBoxItem>
+                    </ComboBoxContent>
+                </ComboBox>
+                <DatePicker name="start">
+                    <Label>Start date</Label>
+                    <DatePickerTrigger />
+                </DatePicker>
+            </Fieldset>
+            <Button type="submit">Save</Button>
+        </form>
+    );
 }
 ```
 

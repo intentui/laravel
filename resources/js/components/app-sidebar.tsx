@@ -5,7 +5,6 @@ import {
     ChartPieIcon,
     ChevronUpDownIcon,
     Cog6ToothIcon,
-    UsersIcon,
 } from '@heroicons/react/24/outline';
 import { router, usePage } from '@inertiajs/react';
 import { useEffect } from 'react';
@@ -38,7 +37,6 @@ import {
 import { Strong, Text } from '@/components/ui/text';
 import { dashboard, logout } from '@/routes';
 import profile from '@/routes/profile';
-import { index as usersIndex } from '@/routes/users';
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
     const { state, setIsOpenOnMobile, isMobile } = useSidebar();
@@ -73,15 +71,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                             <ChartPieIcon />
                             <SidebarLabel>Dashboard</SidebarLabel>
                         </SidebarItem>
-                        {auth.user.is_admin && (
-                            <SidebarItem
-                                tooltip="Users"
-                                href={usersIndex().url}
-                            >
-                                <UsersIcon />
-                                <SidebarLabel>Users</SidebarLabel>
-                            </SidebarItem>
-                        )}
                     </SidebarSection>
                 </SidebarSectionGroup>
             </SidebarContent>

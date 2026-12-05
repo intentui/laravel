@@ -1,3 +1,5 @@
+"use client"
+
 import {
   Sheet as SheetPrimitive,
   SheetBackdrop,
@@ -78,7 +80,7 @@ export function Sheet({
           "react-aria-sheet relative box-content shrink-0 origin-top transition-transform motion-reduce:transition-none [--sheet-gap:0px] data-[float=true]:[--sheet-gap:16px] border-foreground/20 bg-overlay text-overlay-foreground shadow-lg dark:border-border",
           "data-[float=true]:rounded-lg data-[float=true]:ring data-[float=true]:ring-foreground/5 dark:data-[float=true]:ring-border",
           positionVariants[position],
-          className,
+          className
         )}
       >
         {!preventDismissal && position === "bottom" && (

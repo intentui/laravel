@@ -1,17 +1,17 @@
 {
-  "skills": {
-    "intentui": {
-      "commit": "2e1b944359eb81b7c506f98d9ea4c2c91ecf7ccd",
-      "computedHash": "af8084f1f9d4163ef7f0091d6d39d30b2beb99e074985aa865cbb74390284fba",
-      "skillPath": "skills/intentui/SKILL.md",
-      "source": "irsyadadl/intentui",
-      "sourceType": "github"
+    "skills": {
+        "intentui": {
+            "commit": "2e1b944359eb81b7c506f98d9ea4c2c91ecf7ccd",
+            "computedHash": "af8084f1f9d4163ef7f0091d6d39d30b2beb99e074985aa865cbb74390284fba",
+            "skillPath": "skills/intentui/SKILL.md",
+            "source": "irsyadadl/intentui",
+            "sourceType": "github"
+        },
+        "react-aria": {
+            "computedHash": "",
+            "source": "react-aria.adobe.com",
+            "sourceType": "well-known"
+        }
     },
-    "react-aria": {
-      "computedHash": "",
-      "source": "react-aria.adobe.com",
-      "sourceType": "well-known"
-    }
-  },
-  "version": 2
+    "version": 2
 }

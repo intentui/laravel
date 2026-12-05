@@ -17,10 +17,8 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { UserMenu } from '@/components/user-menu';
 import { dashboard } from '@/routes';
-import { index as usersIndex } from '@/routes/users';
 
 export function AppNavbar(props: NavbarProps) {
-    const { auth } = usePage().props;
     return (
         <>
             <Navbar {...props}>
@@ -40,9 +38,6 @@ export function AppNavbar(props: NavbarProps) {
                 <NavbarGap />
                 <NavbarSection>
                     <NavbarItem href={dashboard().url}>Dashboard</NavbarItem>
-                    {auth.user.is_admin && (
-                        <NavbarItem href={usersIndex().url}>Users</NavbarItem>
-                    )}
                 </NavbarSection>
                 <NavbarSpacer />
                 <NavbarSection className="max-md:hidden">

@@ -95,6 +95,25 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --animate-sheet-backdrop: sheet-backdrop 300ms linear both;
+    --animate-sheet-scale-back: sheet-scale-back 300ms ease-out both;
+    @keyframes sheet-backdrop {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes sheet-scale-back {
+        to {
+            transform: translate(
+                    var(--sheet-stack-x, 0px),
+                    var(--sheet-stack-y, 0px)
+                )
+                scale(0.95);
+        }
+    }
 }
 
 :root {

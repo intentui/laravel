@@ -3,14 +3,14 @@
 Use the installed source and the [3.x examples](https://github.com/irsyadadl/intentui/tree/3.x/src/components/examples) to verify composition. Shared Button usage:
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 
 export function SaveButton() {
-  return (
-    <Button intent="primary" type="submit">
-      Save
-    </Button>
-  )
+    return (
+        <Button intent="primary" type="submit">
+            Save
+        </Button>
+    );
 }
 ```
 
